@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercicis d'objectes - Empreses i paquets</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 0 18px;
+      line-height: 1.5;
+      color: #222;
+    }
+    h1, h2 { color: #285b78; }
+    h2 { margin-top: 30px; }
+    .panel {
+      border: 1px solid #d5dce2;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+    button {
+      padding: 8px 13px;
+      margin: 5px 5px 5px 0;
+      cursor: pointer;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 20px;
+    }
+    th, td {
+      border: 1px solid #b9c3cc;
+      padding: 8px;
+      text-align: left;
+    }
+    th { background: #eef3f6; }
+    .estat { font-weight: bold; }
+    .nota { color: #555; }
+    #resultats { min-height: 100px; }
+  </style>
+</head>
+<body>
+  <h1>Exercicis d'objectes</h1>
+  <p>Pràctica de JavaScript amb les classes <code>Empresa</code> i <code>Paquet</code>.</p>
+
+  <section class="panel">
+    <h2>1. Classes Empresa i Paquet</h2>
+    <p>
+      Cada empresa té un nom, una adreça i un deute. Un paquet guarda
+      l'empresa d'origen, l'empresa de destinació, el cost i si ja ha estat lliurat.
+    </p>
+    <p class="nota">
+      Les dades de les tres empreses i dels quatre paquets són dades d'exemple
+      per poder provar el programa; l'enunciat no fixa noms, adreces ni costos.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>2. Programa principal</h2>
+    <p>El programa mostra les empreses i els paquets, permet lliurar dos paquets i torna a mostrar els deutes actualitzats.</p>
+    <button type="button" onclick="mostrarEmpreses()">Llistar empreses</button>
+    <button type="button" onclick="mostrarPaquets()">Llistar paquets</button>
+    <button type="button" onclick="lliurarDosPaquets()">Lliurar dos paquets</button>
+    <button type="button" onclick="mostrarEmpreses()">Tornar a llistar empreses</button>
+  </section>
+
+  <section class="panel">
+    <h2>3. Exercici 1 – Empreses amb deutes pendents</h2>
+    <p>Mostra només les empreses que tenen un deute superior a zero.</p>
+    <button type="button" onclick="llistarEmpresesAmbDeute()">Llistar empreses amb deute</button>
+  </section>
+
+  <section class="panel">
+    <h2>4. Exercici 2 – Paquets pendents de lliurament</h2>
+    <p>Mostra els paquets que encara no s'han lliurat, amb el nom de l'empresa d'origen, el de destinació i el cost.</p>
+    <button type="button" onclick="llistarPaquetsPendents()">Llistar paquets pendents</button>
+  </section>
+
+  <section class="panel">
+    <h2>Resultats</h2>
+    <div id="resultats">Prem un dels botons per mostrar els resultats.</div>
+  </section>
+
+  <script>
+    // 1. Definició de la classe Empresa.
+    class Empresa {
+      constructor(nom, adreca) {
+        this.nom = nom;
+        this.adreca = adreca;
+        this.deute = 0;
+      }
+
+      incrementaDeute(n) {
+        this.deute += n;
+      }
+
+      totPagat() {
+        this.deute = 0;
+      }
+    }
+
+    // 2. Definició de la classe Paquet.
+    class Paquet {
+      constructor(origen, destinacio, cost) {
+        this.origen = origen;
+        this.destinacio = destinacio;
+        this.cost = cost;
+        this.lliurat = false;
+      }
+
+      lliuramentFet() {
+        if (this.lliurat === false) {
+          this.origen.incrementaDeute(this.cost);
+          this.lliurat = true;
+        }
+      }
+    }
+
+    // 3. Dades d'exemple: tres empreses.
+    const empresa1 = new Empresa("Empresa Alfa", "Carrer Major, 10");
+    const empresa2 = new Empresa("Empresa Beta", "Avinguda Catalunya, 25");
+    const empresa3 = new Empresa("Empresa Gamma", "Carrer del Nord, 8");
+
+    const empreses = [empresa1, empresa2, empresa3];
+
+    // 4. Dades d'exemple: quatre paquets.
+    const paquet1 = new Paquet(empresa1, empresa2, 25);
+    const paquet2 = new Paquet(empresa2, empresa3, 40);
+    const paquet3 = new Paquet(empresa1, empresa3, 15);
+    const paquet4 = new Paquet(empresa3, empresa1, 30);
+
+    const paquets = [paquet1, paquet2, paquet3, paquet4];
+
+    // Element on escriurem els resultats.
+    const zonaResultats = document.getElementById("resultats");
+
+    // Funció auxiliar per crear una taula HTML.
+    function crearTaula(capcaleres, files) {
+      let htmlTaula = "<table><thead><tr>";
+
+      capcaleres.forEach(titol => {
+        htmlTaula += "<th>" + titol + "</th>";
+      });
+
+      htmlTaula += "</tr></thead><tbody>";
+
+      files.forEach(fila => {
+        htmlTaula += "<tr>";
+        fila.forEach(valor => {
+          htmlTaula += "<td>" + valor + "</td>";
+        });
+        htmlTaula += "</tr>";
+      });
+
+      htmlTaula += "</tbody></table>";
+      return htmlTaula;
+    }
+
+    // 5. Llistar totes les empreses.
+    function mostrarEmpreses() {
+      const files = empreses.map(empresa => [
+        empresa.nom,
+        empresa.adreca,
+        empresa.deute.toFixed(2) + " €"
+      ]);
+
+      zonaResultats.innerHTML =
+        "<h3>Llistat d'empreses</h3>" +
+        crearTaula(["Nom", "Adreça", "Deute"], files);
+    }
+
+    // 6. Llistar tots els paquets.
+    function mostrarPaquets() {
+      const files = paquets.map((paquet, index) => [
+        "Paquet " + (index + 1),
+        paquet.origen.nom,
+        paquet.destinacio.nom,
+        paquet.cost.toFixed(2) + " €",
+        paquet.lliurat ? "Lliurat" : "Pendent"
+      ]);
+
+      zonaResultats.innerHTML =
+        "<h3>Llistat de paquets</h3>" +
+        crearTaula(
+          ["Paquet", "Empresa origen", "Empresa destinació", "Cost", "Estat"],
+          files
+        );
+    }
+
+    // 7. Lliurar dos paquets i carregar-ne el cost a l'empresa d'origen.
+    function lliurarDosPaquets() {
+      paquet1.lliuramentFet();
+      paquet2.lliuramentFet();
+
+      zonaResultats.innerHTML =
+        "<h3>Lliurament realitzat</h3>" +
+        "<p>S'han lliurat el paquet 1 i el paquet 2. El cost s'ha afegit al deute de les empreses d'origen.</p>" +
+        "<p>Consulta els canvis amb el botó «Tornar a llistar empreses» o «Llistar paquets».</p>";
+    }
+
+    // EXERCICI 1: llistar només les empreses amb deute pendent.
+    function llistarEmpresesAmbDeute() {
+      const empresesAmbDeute = empreses.filter(empresa => empresa.deute > 0);
+
+      if (empresesAmbDeute.length === 0) {
+        zonaResultats.innerHTML = "<p>No hi ha cap empresa amb deutes pendents.</p>";
+        return;
+      }
+
+      const files = empresesAmbDeute.map(empresa => [
+        empresa.nom,
+        empresa.adreca,
+        empresa.deute.toFixed(2) + " €"
+      ]);
+
+      zonaResultats.innerHTML =
+        "<h3>Empreses amb deutes pendents</h3>" +
+        crearTaula(["Nom", "Adreça", "Deute pendent"], files);
+    }
+
+    // EXERCICI 2: llistar només els paquets que encara no s'han lliurat.
+    function llistarPaquetsPendents() {
+      const paquetsPendents = paquets.filter(paquet => paquet.lliurat === false);
+
+      if (paquetsPendents.length === 0) {
+        zonaResultats.innerHTML = "<p>No hi ha cap paquet pendent de lliurament.</p>";
+        return;
+      }
+
+      const files = paquetsPendents.map(paquet => [
+        paquet.origen.nom,
+        paquet.destinacio.nom,
+        paquet.cost.toFixed(2) + " €"
+      ]);
+
+      zonaResultats.innerHTML =
+        "<h3>Paquets pendents de lliurament</h3>" +
+        crearTaula(["Empresa origen", "Empresa destinació", "Cost"], files);
+    }
+
+    // Mostrem el llistat inicial d'empreses en carregar la pàgina.
+    mostrarEmpreses();
+  </script>
+</body>
+</html>
