@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercicis de Funcions - 3.1 a 3.7 i 19.1 a 20.4</title>
+<style>
+  :root { font-family: Arial, sans-serif; color: #20252b; background: #f7f9fb; }
+  body { max-width: 1050px; margin: 28px auto; padding: 0 18px 50px; line-height: 1.5; }
+  h1 { color: #245b78; margin-bottom: 6px; }
+  h2 { color: #285d83; border-bottom: 1px solid #d5e0e8; padding-bottom: 7px; margin-top: 38px; }
+  h3 { margin: 0 0 8px; color: #34495e; font-size: 1.05rem; }
+  .intro, .exercise { background: white; border: 1px solid #dce3e8; border-radius: 9px; padding: 16px; margin: 14px 0; }
+  .exercise { scroll-margin-top: 12px; }
+  .desc { color: #53616d; margin: 0 0 12px; }
+  label { display: inline-block; margin: 5px 8px 5px 0; }
+  input, textarea, select { font: inherit; padding: 7px 8px; border: 1px solid #b9c5ce; border-radius: 5px; max-width: 100%; }
+  input[type="text"] { min-width: 190px; }
+  textarea { width: min(100%, 680px); min-height: 68px; display: block; }
+  button { border: 0; background: #285d83; color: white; padding: 8px 13px; border-radius: 5px; cursor: pointer; margin: 8px 6px 0 0; }
+  button:hover { background: #1d4867; }
+  .result { margin-top: 10px; padding: 9px 11px; background: #f0f5f8; border-radius: 5px; min-height: 22px; overflow-wrap: anywhere; }
+  .muted { color: #63717c; font-size: .92rem; }
+  table { border-collapse: collapse; margin-top: 10px; }
+  th, td { border: 1px solid #b9c5ce; padding: 6px 9px; text-align: center; }
+  th { background: #eaf1f5; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; }
+  code { background: #edf1f4; padding: 1px 4px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<h1>Exercicis de funcions</h1>
+<p class="muted">Recull complet dels exercicis 3.1–3.7 del missatge i 19.1–20.4 del PDF. Tot el codi HTML, CSS i JavaScript està en aquest únic fitxer.</p>
+
+<div class="intro">
+  <strong>Com utilitzar-lo</strong>
+  <ol>
+    <li>Introdueix les dades als camps de cada exercici.</li>
+    <li>Prem el botó corresponent.</li>
+    <li>El resultat apareixerà just a sota del botó.</li>
+  </ol>
+  <p class="muted">Les dades d'exemple són modificables. En els exercicis que demanen un array, introdueix els nombres separats per comes.</p>
+</div>
+
+<h2>Part 1 — Exercicis 3.1 a 3.7</h2>
+
+<section class="exercise">
+<h3>Exercici 3.1 — Parell o imparell</h3>
+<p class="desc">Rep un nombre enter i retorna si és parell o imparell.</p>
+<label>Nombre: <input id="e31-n" type="number" step="1" value="7"></label><br>
+<button onclick="run31()">Comprovar</button><div class="result" id="r31"></div>
+</section>
+
+<section class="exercise">
+<h3>Exercici 3.2 — Any de traspàs</h3>
+<p class="desc">És de traspàs si és divisible per 4, excepte els múltiples de 100 que no siguin també múltiples de 400.</p>
+<label>Any: <input id="e32-n" type="number" step="1" value="2000"></label><br>
+<button onclick="run32()">Comprovar any</button><div class="result" id="r32"></div>
+</section>
+
+<section class="exercise">
+<h3>Exercici 3.3 — Suma de 1/n²</h3>
+<p class="desc">Calcula la suma de 1/n² per a tots els enters n entre 1 i N, inclosos.</p>
+<label>N: <input id="e33-n" type="number" min="1" step="1" value="5"></label><br>
+<button onclick="run33()">Calcular suma</button><div class="result" id="r33"></div>
+</section>
+
+<section class="exercise">
+<h3>Exercici 3.4 — Nota final de l'assignatura</h3>
+<p class="desc">Introdueix les tres notes. Si l'avaluació continuada és inferior a 5, s'aplica la fórmula alternativa indicada a l'enunciat.</p>
+<div class="grid">
+<label>Nota AC: <input id="e34-ac" type="number" min="0" step="0.1" value="7"></label>
+<label>Nota pràctiques: <input id="e34-pr" type="number" min="0" step="0.1" value="8"></label>
+<label>Nota examen: <input id="e34-ex" type="number" min="0" step="0.1" value="6"></label>
+</div>
+<button onclick="run34()">Calcular nota final</button><div class="result" id="r34"></div>
+</section>
+
+<section class="exercise">
+<h3>Exercici 3.5 — Comptar paraules de 5 caràcters</h3>
+<p class="desc">La frase acaba en punt; les paraules se separen per espais o comes.</p>
+<label for="e35-frase">Frase:</label>
+<textarea id="e35-frase">Avui tenim moltes coses per fer.</textarea>
+<button onclick="run35()">Comptar paraules</button><div class="result" id="r35"></div>
+</section>
+
+<section class="exercise">
+<h3>Exercici 3.6 — Comptar paraules d'una llargària variable</h3>
+<p class="desc">És la mateixa funció de l'exercici 3.5, però rep també com a paràmetre la llargària que volem comptar.</p>
+<label for="e36-frase">Frase:</label>
+<textarea id="e36-frase">Aquesta setmana comptem paraules llargues i curtes.</textarea>
+<label>Llargària: <input id="e36-n" type="number" min="1" step="1" value="7"></label><br>
+<button onclick="run36()">Comptar paraules</button><div class="result" id="r36"></div>
+</section>
+
+<section class="exercise">
+<h3>Exercici 3.7 — Taula de paraules d'1 a 7 lletres</h3>
+<p class="desc">Retorna una taula amb el nombre de paraules de cada llargària, de l'1 a la 7.</p>
+<label for="e37-frase">Frase:</label>
+<textarea id="e37-frase">Avui fem una prova senzilla per comptar totes les paraules.</textarea>
+<button onclick="run37()">Crear taula</button><div class="result" id="r37"></div>
+</section>
+
+<h2>Part 2 — Exercicis 19.1 a 19.22 del PDF</h2>
+
+<section class="exercise">
+<h3>19.1 — Nombre elevat al quadrat</h3>
+<label>Nombre: <input id="e191-n" type="number" value="4"></label><br>
+<button onclick="show('r191', quadrat(num('e191-n')))">Calcular</button><div class="result" id="r191"></div>
+</section>
+
+<section class="exercise">
+<h3>19.2 — Nombre elevat al cub</h3>
+<label>Nombre: <input id="e192-n" type="number" value="3"></label><br>
+<button onclick="show('r192', cub(num('e192-n')))">Calcular</button><div class="result" id="r192"></div>
+</section>
+
+<section class="exercise">
+<h3>19.3 — Primer nombre elevat al segon</h3>
+<div class="grid">
+<label>Base: <input id="e193-a" type="number" value="2"></label>
+<label>Exponent: <input id="e193-b" type="number" value="5"></label>
+</div>
+<button onclick="show('r193', potencia(num('e193-a'),num('e193-b')))">Calcular</button><div class="result" id="r193"></div>
+</section>
+
+<section class="exercise">
+<h3>19.4 — Convertir milles a metres</h3>
+<p class="desc">1 milla = 1852 metres.</p>
+<label>Milles: <input id="e194-n" type="number" value="3" step="any"></label><br>
+<button onclick="show('r194', millesAMetres(num('e194-n')) + ' metres')">Convertir</button><div class="result" id="r194"></div>
+</section>
+
+<section class="exercise">
+<h3>19.5 — Nombre escrit amb lletres (0–10)</h3>
+<label>Nombre: <input id="e195-n" type="number" min="0" max="10" step="1" value="7"></label><br>
+<button onclick="run195()">Mostrar en lletres</button><div class="result" id="r195"></div>
+</section>
+
+<section class="exercise">
+<h3>19.6 — Convertir segons a hores, minuts i segons</h3>
+<label>Segons: <input id="e196-n" type="number" min="0" step="1" value="3675"></label><br>
+<button onclick="show('r196', segonsATemps(num('e196-n')))">Convertir</button><div class="result" id="r196"></div>
+</section>
+
+<section class="exercise">
+<h3>19.7 — Salari setmanal amb hores extres</h3>
+<p class="desc">Les hores que superen 40 es paguen un 50% més cares.</p>
+<div class="grid">
+<label>Hores treballades: <input id="e197-h" type="number" min="0" step="any" value="45"></label>
+<label>Salari brut per hora (€): <input id="e197-s" type="number" min="0" step="any" value="12"></label>
+</div>
+<button onclick="show('r197', salariSetmanal(num('e197-h'),num('e197-s')).toFixed(2)+' €')">Calcular salari</button><div class="result" id="r197"></div>
+</section>
+
+<section class="exercise">
+<h3>19.8 — Any de traspàs (resultat booleà)</h3>
+<label>Any: <input id="e198-n" type="number" step="1" value="1900"></label><br>
+<button onclick="show('r198', esTraspas(num('e198-n')))">Comprovar</button><div class="result" id="r198"></div>
+</section>
+
+<section class="exercise">
+<h3>19.9 — Nombre aleatori entre mínim i màxim (inclosos)</h3>
+<div class="grid">
+<label>Mínim: <input id="e199-min" type="number" value="1"></label>
+<label>Màxim: <input id="e199-max" type="number" value="10"></label>
+</div>
+<button onclick="run199()">Generar nombre</button><div class="result" id="r199"></div>
+</section>
+
+<section class="exercise">
+<h3>19.10 — Comprovar si un text és palíndrom</h3>
+<p class="desc">La comprovació ignora els espais i les majúscules/minúscules.</p>
+<label for="e1910-t">Text:</label>
+<input id="e1910-t" type="text" value="Anna"><br>
+<button onclick="show('r1910', esPalindrom(document.getElementById('e1910-t').value))">Comprovar</button><div class="result" id="r1910"></div>
+</section>
+
+<section class="exercise">
+<h3>19.11 — Codificar una frase</h3>
+<p class="desc">Inverteix l'ordre de les paraules i les lletres de cada paraula; substitueix a/e/i/o/u per 1/2/3/4/5. Manté la distinció entre majúscules i minúscules.</p>
+<label for="e1911-t">Frase:</label>
+<input id="e1911-t" type="text" value="The cat is in the roof." style="width:min(100%,500px)"><br>
+<button onclick="show('r1911', codificaFrase(document.getElementById('e1911-t').value))">Codificar</button><div class="result" id="r1911"></div>
+</section>
+
+<section class="exercise">
+<h3>19.12 — Calculadora amb switch</h3>
+<div class="grid">
+<label>Primer nombre: <input id="e1912-a" type="number" value="10"></label>
+<label>Segon nombre: <input id="e1912-b" type="number" value="3"></label>
+<label>Operació:
+<select id="e1912-op"><option>+</option><option>-</option><option>*</option><option>/</option><option>%</option><option>pot</option></select>
+</label>
+</div>
+<button onclick="run1912()">Calcular</button><div class="result" id="r1912"></div>
+</section>
+
+<section class="exercise">
+<h3>19.13 — Comprovar si un nombre és primer</h3>
+<label>Nombre: <input id="e1913-n" type="number" step="1" value="11"></label><br>
+<button onclick="show('r1913', esPrimer(num('e1913-n')))">Comprovar</button><div class="result" id="r1913"></div>
+</section>
+
+<section class="exercise">
+<h3>19.14 — Llistar nombres primers de l'1 fins a N</h3>
+<label>N: <input id="e1914-n" type="number" min="1" step="1" value="30"></label><br>
+<button onclick="run1914()">Llistar primers</button><div class="result" id="r1914"></div>
+</section>
+
+<section class="exercise">
+<h3>19.15 — Comptar nombres primers dins d'una taula</h3>
+<label for="e1915-a">Nombres separats per comes:</label>
+<input id="e1915-a" type="text" value="2, 4, 5, 9, 11, 15" style="width:min(100%,450px)"><br>
+<button onclick="run1915()">Comptar primers</button><div class="result" id="r1915"></div>
+</section>
+
+<section class="exercise">
+<h3>19.16 — Comptar quantes lletres «a» hi ha en una cadena</h3>
+<label for="e1916-t">Cadena acabada en punt:</label>
+<input id="e1916-t" type="text" value="abcdefghijklmn." style="width:min(100%,450px)"><br>
+<button onclick="show('r1916', comptaLletraA(document.getElementById('e1916-t').value))">Comptar</button><div class="result" id="r1916"></div>
+</section>
+
+<section class="exercise">
+<h3>19.17 — Comptar paraules separades per un espai</h3>
+<label for="e1917-t">Frase acabada en punt:</label>
+<input id="e1917-t" type="text" value="Aquesta es una frase." style="width:min(100%,450px)"><br>
+<button onclick="show('r1917', comptaParaulesEspais(document.getElementById('e1917-t').value))">Comptar paraules</button><div class="result" id="r1917"></div>
+</section>
+
+<section class="exercise">
+<h3>19.18 — Comptar paraules que contenen «ç»</h3>
+<label for="e1918-t">Frase:</label>
+<input id="e1918-t" type="text" value="La plaça és força gran." style="width:min(100%,450px)"><br>
+<button onclick="show('r1918', comptaParaulesAmbCedilla(document.getElementById('e1918-t').value))">Comptar</button><div class="result" id="r1918"></div>
+</section>
+
+<section class="exercise">
+<h3>19.19 — Comptar freqüències dels nombres (taula de 100 posicions)</h3>
+<p class="desc">Introdueix nombres enters entre 0 i 99. El resultat té 100 posicions: la posició 0 compta els zeros, la posició 1 compta els uns, etc.</p>
+<label for="e1919-a">Nombres separats per comes:</label>
+<input id="e1919-a" type="text" value="2,3,4,5,3,2,3,4,5,6,8,6,5,2,3,4,5,6,0" style="width:min(100%,650px)"><br>
+<button onclick="run1919()">Calcular freqüències</button><div class="result" id="r1919"></div>
+</section>
+
+<section class="exercise">
+<h3>19.20 — Comptar paraules de 5 lletres</h3>
+<label for="e1920-t">Frase acabada en punt:</label>
+<input id="e1920-t" type="text" value="Avui tenim moltes idees bones." style="width:min(100%,450px)"><br>
+<button onclick="show('r1920', comptaParaulesLongitud(document.getElementById('e1920-t').value,5))">Comptar</button><div class="result" id="r1920"></div>
+</section>
+
+<section class="exercise">
+<h3>19.21 — Comptar paraules de N caràcters</h3>
+<p class="desc">Les paraules poden estar separades per un o més espais.</p>
+<label for="e1921-t">Frase:</label>
+<input id="e1921-t" type="text" value="Avui   fem una prova senzilla." style="width:min(100%,450px)">
+<label>N: <input id="e1921-n" type="number" min="1" step="1" value="3"></label><br>
+<button onclick="show('r1921', comptaParaulesLongitud(document.getElementById('e1921-t').value,num('e1921-n')))">Comptar</button><div class="result" id="r1921"></div>
+</section>
+
+<section class="exercise">
+<h3>19.22 — Comptar paraules amb diversos separadors</h3>
+<p class="desc">Admet espais, comes, punts i comes i dos punts com a separadors; la frase acaba en punt.</p>
+<label for="e1922-t">Text:</label>
+<textarea id="e1922-t">Hola, món: avui fem proves; comptem paraules.</textarea>
+<button onclick="show('r1922', comptaParaulesSeparadors(document.getElementById('e1922-t').value))">Comptar paraules</button><div class="result" id="r1922"></div>
+</section>
+
+<h2>Part 3 — Exercicis 20.1 a 20.4: paràmetres</h2>
+
+<section class="exercise">
+<h3>20.1 — Funció suma amb un nombre variable de paràmetres</h3>
+<label for="e201-a">Nombres separats per comes:</label>
+<input id="e201-a" type="text" value="2, 5, 7, 10" style="width:min(100%,450px)"><br>
+<button onclick="run201()">Sumar</button><div class="result" id="r201"></div>
+</section>
+
+<section class="exercise">
+<h3>20.2 — Nombre aleatori entre 0 i un màxim (100 per defecte)</h3>
+<label>Màxim (deixa buit per utilitzar 100): <input id="e202-max" type="number" min="0" step="1" placeholder="100"></label><br>
+<button onclick="run202()">Generar nombre</button><div class="result" id="r202"></div>
+</section>
+
+<section class="exercise">
+<h3>20.3 — Multiplicar per 10 tots els valors d'una taula</h3>
+<p class="desc">La funció modifica directament la taula original i no retorna cap valor.</p>
+<label for="e203-a">Nombres separats per comes:</label>
+<input id="e203-a" type="text" value="1, 2, 3, 4.5" style="width:min(100%,450px)"><br>
+<button onclick="run203()">Multiplicar per 10</button><div class="result" id="r203"></div>
+</section>
+
+<section class="exercise">
+<h3>20.4 — Crear una còpia d'un objecte</h3>
+<p class="desc">Crea una còpia superficial de les propietats pròpies de l'objecte d'exemple, copiant els noms dels atributs.</p>
+<label for="e204-json">Objecte en format JSON:</label>
+<textarea id="e204-json">{"nom":"Marc","edat":20,"ciutat":"Terrassa"}</textarea>
+<button onclick="run204()">Copiar objecte</button><div class="result" id="r204"></div>
+</section>
+
+<script>
+function show(id, value) {
+  document.getElementById(id).textContent = String(value);
+}
+function num(id) { return Number(document.getElementById(id).value); }
+function parseNumbers(id) {
+  const raw = document.getElementById(id).value.trim();
+  if (!raw) return [];
+  const values = raw.split(",").map(x => Number(x.trim()));
+  if (values.some(x => !Number.isFinite(x))) throw new Error("Introdueix només nombres separats per comes.");
+  return values;
+}
+function safeRun(id, fn) {
+  try { fn(); } catch (e) { show(id, "Error: " + e.message); }
+}
+
+// Exercicis 3.1–3.7
+function parellOImparell(n) { return n % 2 === 0 ? "El nombre és parell." : "El nombre és imparell."; }
+function run31() { const n=num("e31-n"); show("r31", Number.isInteger(n) ? parellOImparell(n) : "Introdueix un nombre enter."); }
+
+function esTraspas(any) {
+  return any % 400 === 0 || (any % 4 === 0 && any % 100 !== 0);
+}
+function run32() { const y=num("e32-n"); show("r32", Number.isInteger(y) ? (esTraspas(y) ? "És un any de traspàs." : "No és un any de traspàs.") : "Introdueix un any enter."); }
+
+function sumaInversosQuadrats(N) {
+  let suma=0;
+  for (let n=1; n<=N; n++) suma += 1/(n*n);
+  return suma;
+}
+function run33() {
+  const N=num("e33-n");
+  show("r33", Number.isInteger(N) && N>=1 ? sumaInversosQuadrats(N).toFixed(8) : "N ha de ser un enter més gran o igual que 1.");
+}
+
+function notaFinal(ac, pract, examen) {
+  const final = ac >= 5 ? 0.2*ac + 0.4*pract + 0.4*examen : 0.4*pract + 0.6*examen;
+  let lletra;
+  if (final < 5) lletra="D";
+  else if (final < 6.5) lletra="C";
+  else if (final < 8) lletra="B";
+  else if (final < 10) lletra="A";
+  else lletra="H";
+  return final.toFixed(2) + " — " + lletra;
+}
+function run34() {
+  const ac=num("e34-ac"), p=num("e34-pr"), ex=num("e34-ex");
+  if ([ac,p,ex].some(x => !Number.isFinite(x) || x<0)) return show("r34","Les tres notes han de ser nombres més grans o iguals que 0.");
+  show("r34", notaFinal(ac,p,ex));
+}
+
+// Enunciat 3.5: separadors coma o espai; es treu el punt final.
+function obtenirParaules(text) {
+  return text.replace(/\.$/,"").split(/[ ,]+/).filter(p => p.length>0);
+}
+function comptaParaulesLongitud(text, longitud) {
+  if (!Number.isInteger(longitud) || longitud<1) throw new Error("La llargària ha de ser un enter positiu.");
+  return obtenirParaules(text).filter(p => p.length===longitud).length;
+}
+function run35() { show("r35", comptaParaulesLongitud(document.getElementById("e35-frase").value,5)); }
+function run36() { safeRun("r36",()=>show("r36",comptaParaulesLongitud(document.getElementById("e36-frase").value,num("e36-n")))); }
+function run37() {
+  const paraules=obtenirParaules(document.getElementById("e37-frase").value);
+  let html="<table><tr><th>Lletres</th><th>Nombre de paraules</th></tr>";
+  for(let n=1;n<=7;n++) html+="<tr><td>"+n+"</td><td>"+paraules.filter(p=>p.length===n).length+"</td></tr>";
+  document.getElementById("r37").innerHTML=html+"</table>";
+}
+
+// Exercicis 19.1–19.22
+function quadrat(n){return n*n;}
+function cub(n){return n*n*n;}
+function potencia(a,b){return a**b;}
+function millesAMetres(m){return m*1852;}
+function run195(){
+  const noms=["zero","u","dos","tres","quatre","cinc","sis","set","vuit","nou","deu"];
+  const n=num("e195-n");
+  show("r195",Number.isInteger(n)&&n>=0&&n<=10?noms[n]:"Introdueix un enter entre 0 i 10.");
+}
+function segonsATemps(total){
+  if(!Number.isInteger(total)||total<0) throw new Error("Introdueix un nombre enter de segons no negatiu.");
+  const hores=Math.floor(total/3600), minuts=Math.floor((total%3600)/60), segons=total%60;
+  return hores+" hores, "+minuts+" minuts i "+segons+" segons.";
+}
+function salariSetmanal(hores,salari){
+  const normals=Math.min(hores,40), extres=Math.max(0,hores-40);
+  return normals*salari+extres*salari*1.5;
+}
+function nombreAleatori(min,max){
+  if(!Number.isInteger(min)||!Number.isInteger(max)||max<min) throw new Error("El mínim i el màxim han de ser enters, i el màxim no pot ser inferior al mínim.");
+  return Math.floor(Math.random()*(max-min+1))+min;
+}
+function esPalindrom(text){
+  const net=text.toLocaleLowerCase().replace(/\s/g,"");
+  return net===Array.from(net).reverse().join("");
+}
+function codificaFrase(text){
+  const paraules=text.split(" ");
+  const invertides=paraules.reverse().map(p=>Array.from(p).reverse().join(""));
+  return invertides.join(" ").replace(/[aeiou]/g,c=>({"a":"1","e":"2","i":"3","o":"4","u":"5"}[c]));
+}
+function operar(a,b,op){
+  switch(op){
+    case "+": return a+b;
+    case "-": return a-b;
+    case "*": return a*b;
+    case "/": if(b===0) throw new Error("No es pot dividir per zero."); return a/b;
+    case "%": if(b===0) throw new Error("No es pot calcular el residu amb divisor zero."); return a%b;
+    case "pot": return a**b;
+    default: throw new Error("Operació no vàlida.");
+  }
+}
+function run1912(){safeRun("r1912",()=>show("r1912",operar(num("e1912-a"),num("e1912-b"),document.getElementById("e1912-op").value)));}
+function esPrimer(n){
+  if(!Number.isInteger(n)||n<=1)return false;
+  for(let divisor=2;divisor<=Math.sqrt(n);divisor++) if(n%divisor===0)return false;
+  return true;
+}
+function run1914(){
+  const N=num("e1914-n");
+  if(!Number.isInteger(N)||N<1)return show("r1914","Introdueix un enter més gran o igual que 1.");
+  const primers=[];
+  for(let n=2;n<=N;n++)if(esPrimer(n))primers.push(n);
+  show("r1914",primers.join(", ")||"No hi ha nombres primers en aquest interval.");
+}
+function run1915(){safeRun("r1915",()=>{const a=parseNumbers("e1915-a");show("r1915",a.filter(esPrimer).length+" nombres primers.");});}
+function comptaLletraA(text){
+  const frase=text.endsWith(".")?text.slice(0,-1):text;
+  return Array.from(frase).filter(c=>c==="a").length;
+}
+function comptaParaulesEspais(text){
+  const net=text.trim().replace(/\.$/,"");
+  return net ? net.split(" ").length : 0;
+}
+function comptaParaulesAmbCedilla(text){
+  return obtenirParaules(text).filter(p=>p.includes("ç")).length;
+}
+function frequencia100(array){
+  const freq=Array(100).fill(0);
+  array.forEach(n=>{
+    if(!Number.isInteger(n)||n<0||n>99)throw new Error("Tots els nombres han de ser enters entre 0 i 99.");
+    freq[n]++;
+  });
+  return freq;
+}
+function run1919(){safeRun("r1919",()=>show("r1919",JSON.stringify(frequencia100(parseNumbers("e1919-a")))));}
+function run1920(){show("r1920",comptaParaulesLongitud(document.getElementById("e1920-t").value,5));}
+function run1921(){safeRun("r1921",()=>show("r1921",comptaParaulesLongitud(document.getElementById("e1921-t").value,num("e1921-n"))));}
+function comptaParaulesSeparadors(text){
+  const net=text.trim().replace(/\.$/,"").trim();
+  if(!net)return 0;
+  return net.split(/[\s,;:]+/).filter(Boolean).length;
+}
+
+// Exercicis 20.1–20.4
+function suma(...nombres){return nombres.reduce((total,n)=>total+n,0);}
+function run201(){safeRun("r201",()=>show("r201",suma(...parseNumbers("e201-a"))));}
+function aleatoriFins(max=100){
+  if(!Number.isInteger(max)||max<0)throw new Error("El màxim ha de ser un enter no negatiu.");
+  return Math.floor(Math.random()*(max+1));
+}
+function run202(){
+  safeRun("r202",()=>{
+    const valor=document.getElementById("e202-max").value;
+    const max=valor===""?undefined:Number(valor);
+    show("r202",max===undefined?aleatoriFins():aleatoriFins(max));
+  });
+}
+function multiplicaPerDeu(taula){
+  for(let i=0;i<taula.length;i++)taula[i]*=10;
+}
+function run203(){
+  safeRun("r203",()=>{
+    const taula=parseNumbers("e203-a");
+    multiplicaPerDeu(taula);
+    show("r203","Taula modificada: ["+taula.join(", ")+"]");
+  });
+}
+function copiaObjecte(objecte){
+  const copia={};
+  for(const atribut in objecte){
+    if(Object.prototype.hasOwnProperty.call(objecte,atribut))copia[atribut]=objecte[atribut];
+  }
+  return copia;
+}
+function run204(){
+  safeRun("r204",()=>{
+    const original=JSON.parse(document.getElementById("e204-json").value);
+    if(original===null||typeof original!=="object"||Array.isArray(original))throw new Error("Introdueix un objecte JSON, no un array ni un valor simple.");
+    const copia=copiaObjecte(original);
+    show("r204","Objecte copiat: "+JSON.stringify(copia,null,2));
+  });
+}
+</script>
+</body>
+</html>
