@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercicis de Formularis i Events</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.45;
+      margin: 28px auto;
+      padding: 0 18px;
+      max-width: 850px;
+      color: #222;
+    }
+    h1 { color: #285b78; }
+    h2 { color: #315d91; margin-top: 34px; }
+    h3 { color: #444; margin-top: 24px; }
+    .formulari-exemple {
+      border: 2px solid navy;
+      padding: 12px;
+      width: fit-content;
+      min-width: 190px;
+      margin: 10px 0 22px;
+    }
+    .formulari-exemple input[type="text"] { width: 145px; }
+    .dom-form {
+      border: 1px solid #bbb;
+      padding: 16px;
+      border-radius: 5px;
+      margin: 12px 0 24px;
+    }
+    .dom-form input[type="text"] { padding: 5px; width: 190px; }
+    textarea { box-sizing: border-box; width: 100%; min-height: 105px; padding: 7px; }
+    button { margin-top: 7px; padding: 5px 9px; cursor: pointer; }
+    .nota { color: #555; font-size: .94rem; }
+    .missatge { min-height: 1.4em; }
+    hr { margin: 32px 0; border: 0; border-top: 1px solid #ddd; }
+  </style>
+</head>
+<body>
+  <h1>Exercicis de Formularis i Events</h1>
+  <p class="nota">Tots els exercicis dels dos documents estan reunits en aquest únic fitxer HTML. El CSS i el JavaScript estan inclosos dins d'aquest mateix document.</p>
+
+  <h2>Exercicis 6.1 i 6.2 – Formularis i accés a les dades</h2>
+  <p>Els quatre formularis tenen els valors inicials indicats a l'enunciat. En prémer cada botó, l'exercici 6.2 mostra les dades corresponents a la consola del navegador (F12 → Console).</p>
+
+  <h3>Formulari i</h3>
+  <form class="formulari-exemple" onsubmit="return false;">
+    <label for="f1-nom">First name:</label><br>
+    <input type="text" id="f1-nom" value="Mickey"><br>
+    <label for="f1-cognom">Last name:</label><br>
+    <input type="text" id="f1-cognom" value="Mouse"><br>
+    <button type="button" onclick="executarF1()">Enviar formulari i</button>
+  </form>
+
+  <h3>Formulari ii</h3>
+  <form class="formulari-exemple" onsubmit="return false;">
+    <label><input type="radio" name="f2-resposta" value="Sí" checked> Sí</label><br>
+    <label><input type="radio" name="f2-resposta" value="No"> No</label><br>
+    <label><input type="radio" name="f2-resposta" value="NS/NC"> NS/NC</label><br>
+    <button type="button" onclick="executarF2()">Enviar formulari ii</button>
+  </form>
+
+  <h3>Formulari iii</h3>
+  <form class="formulari-exemple" onsubmit="return false;">
+    <label><input type="checkbox" name="f3-opcions" value="Sí" checked> Sí</label><br>
+    <label><input type="checkbox" name="f3-opcions" value="No"> No</label><br>
+    <button type="button" onclick="executarF3()">Enviar formulari iii</button>
+  </form>
+
+  <h3>Formulari iv</h3>
+  <form class="formulari-exemple" onsubmit="return false;">
+    <select id="f4-llista">
+      <option value="Sí">Sí</option>
+      <option value="No">No</option>
+      <option value="NS/NC">NS/NC</option>
+    </select><br>
+    <button type="button" onclick="executarF4()">Enviar formulari iv</button>
+  </form>
+
+  <hr>
+  <h2>Exercici 6.3 – Formulari amb correu electrònic</h2>
+  <p>El formulari comença sense valors. El focus se situa al camp de correu. En prémer el botó es comprova que el correu contingui el caràcter @. Si no el conté, es mostra un avís i s'esborra el camp. Si és correcte segons aquesta comprovació, es mostra el missatge de processament i es desactiva el botó.</p>
+
+  <form class="formulari-exemple" onsubmit="return false;">
+    <label for="f63-nom">First name:</label><br>
+    <input type="text" id="f63-nom"><br>
+    <label for="f63-cognom">Last name:</label><br>
+    <input type="text" id="f63-cognom"><br>
+    <label for="f63-email">Correu electrònic:</label><br>
+    <input type="text" id="f63-email" autofocus><br>
+    <button type="button" id="f63-boto" onclick="executarF63()">Enviar formulari</button>
+    <p id="f63-missatge" class="missatge"></p>
+  </form>
+
+  <hr>
+  <h2>Exercici 6.4 – Amagar i mostrar un paràgraf</h2>
+  <p><a href="#" id="f64-enllac" onclick="alternarParagraf(event)">JavaScript</a></p>
+  <p id="f64-paragraf">JavaScript® (tot sovint abreujat com a JS) és un llenguatge orientat a objectes, lleuger i interpretat, amb funcions de primera classe, més conegut per ser el llenguatge d'scripting per a pàgines Web, però també utilitzat en molts àmbits fora d'un navegador web com ara node.js o Apache CouchDB. Es tracta d'un llenguatge d'scripting multi-paradigma, basat en prototipus, que és dinàmic i suporta estils de programació funcional, imperativa i orientada a objectes.</p>
+
+  <hr>
+  <h2>Formularis i DOM – Passos 1 a 6</h2>
+  <p>Aquesta secció recull l'evolució de la pràctica. Primer hi ha la versió amb radiobuttons del pas 4 i, a continuació, la versió final amb checkbox dels passos 5 i 6.</p>
+
+  <h3>Pas 4 – Versió amb radiobuttons</h3>
+  <form class="dom-form" onsubmit="return false;">
+    <p>
+      <label for="dom4-nom">Nom:</label>
+      <input type="text" id="dom4-nom" value="Escriu el teu nom"
+             onclick="netejarNom('dom4-nom')" onblur="mostrarNomConsola('dom4-nom')">
+    </p>
+    <p>Afegir comentaris?</p>
+    <label><input type="radio" name="dom4-afegir" value="si" onclick="canviarComentarisRadio()"> Sí</label>
+    <label><input type="radio" name="dom4-afegir" value="no" onclick="canviarComentarisRadio()" checked> No</label>
+    <p><label for="dom4-comentaris">Comentaris:</label><br>
+      <textarea id="dom4-comentaris" placeholder="Escriu aquí" disabled></textarea>
+    </p>
+  </form>
+
+  <h3>Passos 1, 2, 3, 5 i 6 – Versió final amb checkbox</h3>
+  <form class="dom-form" onsubmit="return false;">
+    <p>
+      <label for="dom-nom">Nom:</label>
+      <input type="text" id="dom-nom" value="Escriu el teu nom"
+             onclick="netejarNom('dom-nom')" onblur="mostrarNomConsola('dom-nom')">
+    </p>
+
+    <p>
+      <label>
+        <input type="checkbox" id="dom-afegir" onclick="canviarComentarisCheckbox()">
+        Afegir comentaris
+      </label>
+    </p>
+
+    <p>
+      <label for="dom-comentaris">Comentaris:</label><br>
+      <textarea id="dom-comentaris" placeholder="Escriu aquí" disabled></textarea>
+    </p>
+
+    <button type="button" id="dom-boto" onclick="enviarFormulariDOM()">Enviar</button>
+  </form>
+
+  <script>
+    // EXERCICI 6.2
+    function executarF1() {
+      console.log("First name:", document.getElementById("f1-nom").value);
+      console.log("Last name:", document.getElementById("f1-cognom").value);
+    }
+
+    function executarF2() {
+      const seleccionat = document.querySelector('input[name="f2-resposta"]:checked');
+      console.log("Valor seleccionat:", seleccionat.value);
+    }
+
+    function executarF3() {
+      const seleccionats = document.querySelectorAll('input[name="f3-opcions"]:checked');
+      const valors = [];
+      seleccionats.forEach(opcio => valors.push(opcio.value));
+      console.log("Valors seleccionats:", valors);
+    }
+
+    function executarF4() {
+      const llista = document.getElementById("f4-llista");
+      console.log("Tercer element:", llista.options[2].value);
+    }
+
+    // EXERCICI 6.3
+    function executarF63() {
+      const email = document.getElementById("f63-email");
+      const boto = document.getElementById("f63-boto");
+      const missatge = document.getElementById("f63-missatge");
+
+      if (email.value.indexOf("@") === -1) {
+        alert("El correu electrònic no és vàlid.");
+        email.value = "";
+        email.focus();
+        return;
+      }
+
+      missatge.textContent = "Processant la seva petició";
+      boto.disabled = true;
+    }
+
+    // EXERCICI 6.4
+    function alternarParagraf(event) {
+      event.preventDefault();
+      const paragraf = document.getElementById("f64-paragraf");
+      const enllac = document.getElementById("f64-enllac");
+
+      if (paragraf.style.display === "none") {
+        paragraf.style.display = "block";
+        enllac.innerHTML = "JavaScript";
+      } else {
+        paragraf.style.display = "none";
+        enllac.innerHTML = "Prem per veure";
+      }
+    }
+
+    // FORMULARIS I DOM – PAS 2 I 3
+    function netejarNom(idCamp) {
+      const campNom = document.getElementById(idCamp);
+      if (campNom.value === "Escriu el teu nom" || campNom.value === "Escriu un nom") {
+        campNom.value = "";
+      }
+      campNom.style.color = "black";
+    }
+
+    function mostrarNomConsola(idCamp) {
+      console.log(document.getElementById(idCamp).value);
+    }
+
+    // PAS 4 – RADIOBUTTONS
+    function canviarComentarisRadio() {
+      const opcioSi = document.querySelector('input[name="dom4-afegir"][value="si"]');
+      document.getElementById("dom4-comentaris").disabled = !opcioSi.checked;
+    }
+
+    // PAS 5 – CHECKBOX
+    function canviarComentarisCheckbox() {
+      const checkbox = document.getElementById("dom-afegir");
+      document.getElementById("dom-comentaris").disabled = !checkbox.checked;
+    }
+
+    // PAS 6 – BOTÓ ENVIAR
+    function enviarFormulariDOM() {
+      const campNom = document.getElementById("dom-nom");
+      const checkbox = document.getElementById("dom-afegir");
+      const comentaris = document.getElementById("dom-comentaris");
+      const boto = document.getElementById("dom-boto");
+
+      // 1. Comprovem que s'hagi escrit un nom.
+      if (campNom.value.trim() === "" ||
+          campNom.value === "Escriu el teu nom" ||
+          campNom.value === "Escriu un nom") {
+        campNom.value = "Escriu un nom";
+        campNom.style.color = "red";
+        campNom.focus();
+        return;
+      }
+
+      // 2. Si el checkbox no està seleccionat, repetim el nom 10 cops.
+      if (!checkbox.checked) {
+        comentaris.value = campNom.value.repeat(10);
+      }
+
+      // 3. Desactivem el botó per evitar més clics.
+      boto.disabled = true;
+    }
+  </script>
+</body>
+</html>

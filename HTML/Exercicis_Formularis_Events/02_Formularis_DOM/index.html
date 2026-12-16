@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formularis i DOM</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="js.js" defer></script>
+</head>
+<body>
+  <h1>Formularis i DOM</h1>
+
+  <form id="formulari" onsubmit="return false;">
+    <p>
+      <label for="nom">Nom:</label>
+      <input type="text" id="nom" name="nom"
+             value="Escriu el teu nom"
+             onclick="netejarNom()"
+             onblur="mostrarNomConsola()">
+    </p>
+
+    <p>
+      <label>
+        <input type="checkbox" id="afegirComentaris" onclick="canviarComentaris()">
+        Afegir comentaris
+      </label>
+    </p>
+
+    <p>
+      <label for="comentaris">Comentaris:</label><br>
+      <textarea id="comentaris" name="comentaris"
+                placeholder="Escriu aquí" disabled></textarea>
+    </p>
+
+    <button type="button" id="botoEnviar" onclick="enviarFormulari()">Enviar</button>
+  </form>
+</body>
+</html>

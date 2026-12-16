@@ -1,0 +1,21 @@
+EXERCICIS DE FORMULARIS I EVENTS
+
+Hi ha dues pràctiques independents:
+
+01_Formularis_Events_6
+- exercici_6_1.html: quatre formularis HTML amb valors inicials.
+- exercici_6_2.html + exercici_6_2.js: lectura dels camps i opcions a la consola.
+- exercici_6_3.html + exercici_6_3.js: camp de correu, comprovació de @ i missatge de processament.
+- exercici_6_4.html + exercici_6_4.js: amagar/mostrar el paràgraf amb l'enllaç.
+
+02_Formularis_DOM
+- index.html + style.css + js.js: versió final de la pràctica, amb checkbox i tots els passos previs.
+- pas_4_radiobutton.html + pas_4_radiobutton.js: versió intermèdia del pas 4, abans de substituir els radio buttons per checkbox.
+
+COM OBRIR-HO
+1. Descomprimeix la carpeta.
+2. Obre la carpeta de l'exercici que vulguis fer.
+3. Fes doble clic al fitxer HTML corresponent per obrir-lo al navegador.
+4. Per veure els console.log: prem F12 i obre la pestanya Console.
+
+Nota: els exercicis 6.1–6.4 són fitxers separats perquè cada enunciat demana una modificació o funcionalitat diferent.

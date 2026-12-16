@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formularis i DOM - Pas 4</title>
+  <script src="pas_4_radiobutton.js" defer></script>
+</head>
+<body>
+  <h1>Formularis i DOM - Pas 4</h1>
+  <form onsubmit="return false;">
+    <p>
+      <label for="nom">Nom:</label>
+      <input type="text" id="nom" value="Escriu el teu nom"
+             onclick="netejarNom()" onblur="mostrarNomConsola()">
+    </p>
+    <p>Afegir comentaris?</p>
+    <label><input type="radio" name="afegir" value="si" onclick="canviarComentaris()"> Sí</label>
+    <label><input type="radio" name="afegir" value="no" onclick="canviarComentaris()" checked> No</label>
+    <p><label for="comentaris">Comentaris:</label><br>
+      <textarea id="comentaris" disabled placeholder="Escriu aquí"></textarea>
+    </p>
+  </form>
+</body>
+</html>
